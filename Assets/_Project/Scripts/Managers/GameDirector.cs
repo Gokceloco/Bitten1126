@@ -7,6 +7,7 @@ public class GameDirector : MonoBehaviour
     public AudioManager audioManager;
     public FXManager fxManager;
     public Player player;
+    public UIManager uIManager;
 
     public GameState gameState;
 
@@ -30,7 +31,7 @@ public class GameDirector : MonoBehaviour
 
     private void Start()
     {
-        RestartLevel();
+        uIManager.ShowMainMenu();
     }
 
     private void Update()

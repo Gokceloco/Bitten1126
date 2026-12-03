@@ -29,6 +29,8 @@ public class Player : MonoBehaviour
 
     public GameObject shadowSprite;
 
+    public LayerMask jumpLayerMask;
+
     public void RestartPlayer()
     {
         gameObject.SetActive(true);
@@ -37,12 +39,18 @@ public class Player : MonoBehaviour
         healthBar.SetHealth(1);
         shadowSprite.SetActive(true);
         ChangeAnimationState(PlayerAnimationState.Idle);
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
     }    
 
     private void Update()
     {
         if (GameDirector.instance.gameState != GameState.GamePlay)
         {
+            if (GameDirector.instance.gameState == GameState.Win)
+            {
+                rb.linearVelocity = Vector3.zero;
+                ChangeAnimationState(PlayerAnimationState.Idle);
+            }
             return;
         }
         MovePlayer();
@@ -51,6 +59,15 @@ public class Player : MonoBehaviour
         ApplyJumpGravity();
         ClampVelocity();
         LookAtMouse();
+        CheckIfFellDown();
+    }
+
+    private void CheckIfFellDown()
+    {
+        if (transform.position.y < -10)
+        {
+            GameDirector.instance.LevelFailed();
+        }
     }
 
     private void LookAtMouse()
@@ -75,7 +92,7 @@ public class Player : MonoBehaviour
 
     private void CheckIfTouchingGround()
     {
-        _isTouchingGround = Physics.Raycast(transform.position + Vector3.up * .5f, Vector3.down, 1);
+        _isTouchingGround = Physics.Raycast(transform.position + Vector3.up * .5f, Vector3.down, 1, jumpLayerMask);
         if (_isTouchingGround && rb.linearVelocity.y < 0)
         {
             _currentJumpCount = 0;
