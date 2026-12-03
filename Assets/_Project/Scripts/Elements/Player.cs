@@ -77,7 +77,7 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray.origin, ray.direction, out var hitInfo, 50, lookAtLayerMask))
         {
             var lookPos = hitInfo.point;
-            lookPos.y = 0;
+            lookPos.y = transform.position.y;
             transform.LookAt(lookPos);
         }
     }

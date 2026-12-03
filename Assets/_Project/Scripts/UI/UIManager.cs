@@ -4,6 +4,8 @@ public class UIManager : MonoBehaviour
 {
     public GameDirector gameDirector;
     private MainMenu _mainMenu;
+    public WinUI winUI;
+    public LoseUI loseUI;
 
     private void Start()
     {
@@ -13,6 +15,8 @@ public class UIManager : MonoBehaviour
     public void ShowMainMenu()
     {
         _mainMenu.Show();
+        winUI.Hide();
+        loseUI.Hide();
     }
 
     public void HideMainMenu() 
@@ -20,5 +24,12 @@ public class UIManager : MonoBehaviour
         _mainMenu.Hide();
     }
 
-
+    public void ShowWinUI()
+    {
+        winUI.Show();
+    }
+    public void ShowLoseUI()
+    {
+        loseUI.Show();
+    }
 }

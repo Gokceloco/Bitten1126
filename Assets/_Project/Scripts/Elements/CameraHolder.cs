@@ -8,7 +8,9 @@ public class CameraHolder : MonoBehaviour
 
     private void FixedUpdate()
     {
+        var followPos = followObject.position;
+        followPos.y = 0;
         transform.position = Vector3.SmoothDamp(transform.position,
-            followObject.position, ref _vel, smoothTime);
+            followPos, ref _vel, smoothTime);
     }
 }
