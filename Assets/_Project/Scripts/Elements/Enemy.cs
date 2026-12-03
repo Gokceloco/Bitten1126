@@ -15,15 +15,29 @@ public class Enemy : MonoBehaviour
     private AnimationState _curAnimationState;
 
     public float hitSuccessAngle;
+    public Collider aliveCollider;
+    public Collider deadCollider;
+
+    public Healthbar healthbar;
+
 
     private void Start()
     {
         _currentHealth = startHealth;
-        GetComponentInChildren<Healthbar>().SetHealth(1);
+        healthbar.SetHealth(1);
     }
 
     private void Update()
     {
+        if (GameDirector.instance.gameState != GameState.GamePlay)
+        {
+            ChangeAnimationState(AnimationState.Idle);
+            return;
+        }
+        if (actionState == ActionState.Die)
+        {
+            return;
+        }
         MakeDecision();
         Execute();
     }
@@ -76,32 +90,13 @@ public class Enemy : MonoBehaviour
             {
                 GetComponentInChildren<Animator>().CrossFade("Attack", .1f);
             }
+            else if (desiredAnimationState == AnimationState.Die)
+            {
+                GetComponentInChildren<Animator>().CrossFade("Die", .1f);
+            }
             _curAnimationState = desiredAnimationState;
         }
-    }
-
-    public void GetHit(int damage)
-    {
-        if (actionState == ActionState.Idle)
-        {
-            ChangeAnimationState(AnimationState.Walk);
-            actionState = ActionState.Walk;
-        }
-
-        _currentHealth -= damage;
-
-        GetComponentInChildren<Healthbar>().SetHealth((float)_currentHealth / startHealth);
-
-        if (_currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-    private void Die()
-    {
-        gameObject.SetActive(false);
-    }
+    }     
 
     public void TryHitPlayer()
     {
@@ -114,7 +109,44 @@ public class Enemy : MonoBehaviour
 
     public void AttackStarted()
     {
+        GameDirector.instance.audioManager.PlayEnemyAttackAS();
         transform.DOLookAt(GameDirector.instance.player.transform.position, .2f);
+    }
+
+    public void GetHit(int damage)
+    {
+        if (actionState == ActionState.Die)
+        {
+            return;
+        }
+        if (actionState == ActionState.Idle)
+        {
+            ChangeAnimationState(AnimationState.Walk);
+            actionState = ActionState.Walk;
+        }
+
+        _currentHealth -= damage;
+        GameDirector.instance.audioManager.PlayEnemyHitAS();
+
+        healthbar.SetHealth((float)_currentHealth / startHealth);
+
+        if (_currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        GameDirector.instance.audioManager.PlayEnemyDieAS();
+        ChangeAnimationState(AnimationState.Die);
+        actionState = ActionState.Die;
+        aliveCollider.enabled = false;
+        deadCollider.enabled = true;
+        var rb = gameObject.AddComponent<Rigidbody>();
+        rb.mass = 10;
+        navAgent.isStopped = true;
+        navAgent.enabled = false;
     }
 }
 
@@ -124,6 +156,7 @@ public enum ActionState
     Idle,
     Walk,
     Attack,
+    Die,
 }
 
 public enum AnimationState
@@ -131,4 +164,5 @@ public enum AnimationState
     Idle,
     Walk,
     Attack,
+    Die,
 }

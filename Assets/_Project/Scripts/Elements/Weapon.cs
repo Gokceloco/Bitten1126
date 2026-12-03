@@ -55,11 +55,13 @@ public class Weapon : MonoBehaviour
 
     void ShootForMachinegun()
     {
+        GameDirector.instance.audioManager.PlayShootAS();
         SpawnBullet(0);
     }
 
     void ShootForShotgun()
     {
+        GameDirector.instance.audioManager.PlayShotgunShootAS();
         for (int i = 0; i < shotgunBulletCount; i++)
         {
             SpawnBullet(shotgunSpread);

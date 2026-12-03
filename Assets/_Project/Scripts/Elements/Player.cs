@@ -23,6 +23,10 @@ public class Player : MonoBehaviour
 
     public Healthbar healthBar;
 
+    private PlayerAnimationState _curAnimationState;
+
+    [SerializeField] private Animator animator;
+
     public void RestartPlayer()
     {
         gameObject.SetActive(true);
@@ -32,16 +36,32 @@ public class Player : MonoBehaviour
     }
     public void GetHit()
     {
+        if (GameDirector.instance.gameState != GameState.GamePlay)
+        {
+            return;
+        }
         _currentHealth--;
+        GameDirector.instance.audioManager.PlayPlayerHitAS();
         healthBar.SetHealth((float)_currentHealth / startHealth);
         if (_currentHealth <= 0)
         {
-            gameObject.SetActive(false);
+            Die();
         }
+    }
+
+    private void Die()
+    {
+        GameDirector.instance.audioManager.PlayPlayerDieAS();
+        animator.SetTrigger("Die");
+        GameDirector.instance.LevelFailed();
     }
 
     private void Update()
     {
+        if (GameDirector.instance.gameState != GameState.GamePlay)
+        {
+            return;
+        }
         MovePlayer();
         CheckIfTouchingGround();
         CheckForJump();
@@ -135,7 +155,44 @@ public class Player : MonoBehaviour
         yVelocity.z = 0;
 
         rb.linearVelocity = _direction.normalized * speed + yVelocity;
+
+        var vel = rb.linearVelocity;
+        vel.y = 0;
+
+        if (vel.magnitude > 0)
+        {
+            ChangeAnimationState(PlayerAnimationState.Run);
+        }
+        else
+        {
+            ChangeAnimationState(PlayerAnimationState.Idle);
+        }
+
+        var angle = Vector3.SignedAngle(transform.forward, _direction, Vector3.up);
+        animator.SetFloat("Direction", angle);
     }
 
+    void ChangeAnimationState(PlayerAnimationState desiredState)
+    {
+        if (desiredState != _curAnimationState)
+        {
+            if (desiredState == PlayerAnimationState.Run)
+            {
+                animator.SetTrigger("Run");
+            }
+            else if (desiredState == PlayerAnimationState.Idle)
+            {
+                animator.SetTrigger("Idle");
+            }
+            _curAnimationState = desiredState;
+        }
+    }
     
+}
+
+public enum PlayerAnimationState
+{
+    Idle,
+    Run,
+    Die,
 }

@@ -30,6 +30,7 @@ public class Bullet : MonoBehaviour
         {
             collision.gameObject.GetComponent<Enemy>().GetHit(1);
         }
+        GameDirector.instance.fxManager.PlayBulletImpactPS(transform.position, transform.forward);
         Destroy(gameObject);
     }
 }

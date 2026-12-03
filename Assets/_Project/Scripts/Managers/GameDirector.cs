@@ -4,7 +4,11 @@ using UnityEngine.InputSystem;
 public class GameDirector : MonoBehaviour
 {
     public LevelManager levelManager;
+    public AudioManager audioManager;
+    public FXManager fxManager;
     public Player player;
+
+    public GameState gameState;
 
     public static GameDirector instance { get; private set; }
     private void Awake()
@@ -46,6 +50,7 @@ public class GameDirector : MonoBehaviour
     }
     public void RestartLevel()
     {
+        gameState = GameState.GamePlay;
         levelManager.RestartLevelManager();
         player.RestartPlayer();
     }
@@ -61,11 +66,19 @@ public class GameDirector : MonoBehaviour
 
     public void LevelCompleted()
     {
-        
+        gameState = GameState.Win;
     }
 
     public void LevelFailed()
     {
-        
+        gameState = GameState.Lose;
     }
+}
+
+public enum GameState
+{
+    MainMenu,
+    GamePlay,
+    Win,
+    Lose,
 }
