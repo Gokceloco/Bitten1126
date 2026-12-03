@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -9,6 +10,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource enemyAttackAS;
     public AudioSource playerHitAS;
     public AudioSource playerDieAS;
+    public AudioSource ambience1AS;
 
     public void PlayShootAS()
     {
@@ -43,5 +45,15 @@ public class AudioManager : MonoBehaviour
     public void PlayPlayerDieAS()
     {
         playerDieAS.Play();
+    }
+
+    public void PlayAmbiance1AS()
+    {
+        ambience1AS.Play();
+    }
+
+    public void StopAmbiance1AS()
+    {
+        ambience1AS.Stop();
     }
 }

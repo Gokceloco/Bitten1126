@@ -29,7 +29,8 @@ public class Weapon : MonoBehaviour
 
         if (Mouse.current.leftButton.isPressed 
             && _weaponType == WeaponType.Machinegun
-            && GetTimeSinceLastShootMachinegun() > machinegunAttackCooldown)
+            && GetTimeSinceLastShootMachinegun() > machinegunAttackCooldown
+            && GameDirector.instance.gameState == GameState.GamePlay)
         {
             ShootForMachinegun();
             _lastShootTimeMachinegun = Time.time;

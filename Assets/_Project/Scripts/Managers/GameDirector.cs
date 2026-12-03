@@ -53,6 +53,7 @@ public class GameDirector : MonoBehaviour
         gameState = GameState.GamePlay;
         levelManager.RestartLevelManager();
         player.RestartPlayer();
+        audioManager.PlayAmbiance1AS();
     }
 
     public void LoadNextLevel()
@@ -67,11 +68,14 @@ public class GameDirector : MonoBehaviour
     public void LevelCompleted()
     {
         gameState = GameState.Win;
+        audioManager.StopAmbiance1AS();
     }
 
     public void LevelFailed()
     {
         gameState = GameState.Lose;
+        audioManager.StopAmbiance1AS();
+
     }
 }
 

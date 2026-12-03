@@ -27,34 +27,17 @@ public class Player : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    public GameObject shadowSprite;
+
     public void RestartPlayer()
     {
         gameObject.SetActive(true);
         transform.position = Vector3.zero;
         _currentHealth = startHealth;
         healthBar.SetHealth(1);
-    }
-    public void GetHit()
-    {
-        if (GameDirector.instance.gameState != GameState.GamePlay)
-        {
-            return;
-        }
-        _currentHealth--;
-        GameDirector.instance.audioManager.PlayPlayerHitAS();
-        healthBar.SetHealth((float)_currentHealth / startHealth);
-        if (_currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-    private void Die()
-    {
-        GameDirector.instance.audioManager.PlayPlayerDieAS();
-        animator.SetTrigger("Die");
-        GameDirector.instance.LevelFailed();
-    }
+        shadowSprite.SetActive(true);
+        ChangeAnimationState(PlayerAnimationState.Idle);
+    }    
 
     private void Update()
     {
@@ -172,6 +155,30 @@ public class Player : MonoBehaviour
         animator.SetFloat("Direction", angle);
     }
 
+    
+
+    public void GetHit()
+    {
+        if (GameDirector.instance.gameState != GameState.GamePlay)
+        {
+            return;
+        }
+        _currentHealth--;
+        GameDirector.instance.audioManager.PlayPlayerHitAS();
+        healthBar.SetHealth((float)_currentHealth / startHealth);
+        if (_currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        GameDirector.instance.audioManager.PlayPlayerDieAS();
+        ChangeAnimationState(PlayerAnimationState.Die);
+        GameDirector.instance.LevelFailed();
+        shadowSprite.SetActive(false);
+    }
     void ChangeAnimationState(PlayerAnimationState desiredState)
     {
         if (desiredState != _curAnimationState)
@@ -184,10 +191,14 @@ public class Player : MonoBehaviour
             {
                 animator.SetTrigger("Idle");
             }
+            else if (desiredState == PlayerAnimationState.Die)
+            {
+                animator.SetTrigger("Die");
+            }
             _curAnimationState = desiredState;
         }
     }
-    
+
 }
 
 public enum PlayerAnimationState
