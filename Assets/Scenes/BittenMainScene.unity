@@ -416,6 +416,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraHolder
   followObject: {fileID: 856338071}
   smoothTime: 0.1
+  normalPos: {x: 0, y: 11, z: -8}
+  zoominPos: {x: 0, y: 5, z: -2.5}
 --- !u!4 &239754292
 Transform:
   m_ObjectHideFlags: 0
@@ -1043,6 +1045,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FXManager
   bulletImpactPS: {fileID: 19878174, guid: 5b2df17ecc30d7b44909bcc7d4a4febd, type: 3}
+  collectableCollectedPS: {fileID: 931352995315593577, guid: 7894e9ff3a821ea42a692a6a0cda4e5c, type: 3}
   offsetFromWall: 1
 --- !u!1 &424334145
 GameObject:
@@ -1694,10 +1697,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1983,7 +1986,7 @@ MonoBehaviour:
   mainCamera: {fileID: 330585545}
   rb: {fileID: 856338074}
   speed: 10
-  runSpeed: 0
+  runSpeed: 20
   jumpForce: 5
   jumpGravityMultiplier: 1.05
   jumpCount: 2
@@ -2042,7 +2045,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -2065,7 +2068,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.77, y: 1.57, z: 0.63}
   m_Center: {x: 0, y: 0.8, z: 0}
@@ -2626,6 +2629,7 @@ MonoBehaviour:
   player: {fileID: 856338072}
   uIManager: {fileID: 646854368}
   gameState: 0
+  cameraHolder: {fileID: 239754291}
 --- !u!95 &1333342818 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 9589344, guid: 8df00e537d06c7a49b1696af4f1835e4, type: 3}

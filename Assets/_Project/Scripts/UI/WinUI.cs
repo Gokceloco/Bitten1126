@@ -10,7 +10,7 @@ public class WinUI : MonoBehaviour
 
     public void Show()
     {
-        Invoke(nameof(SetActiveTrue), 1);
+        Invoke(nameof(SetActiveTrue), 3);
     }
 
     void SetActiveTrue()

@@ -11,6 +11,8 @@ public class GameDirector : MonoBehaviour
 
     public GameState gameState;
 
+    public CameraHolder cameraHolder;
+
     public static GameDirector instance { get; private set; }
     private void Awake()
     {
@@ -55,6 +57,7 @@ public class GameDirector : MonoBehaviour
         levelManager.RestartLevelManager();
         player.RestartPlayer();
         audioManager.PlayAmbiance1AS();
+        cameraHolder.ResetCameraPosition();    
     }
 
     public void LoadNextLevel()
@@ -72,6 +75,7 @@ public class GameDirector : MonoBehaviour
         gameState = GameState.Win;
         audioManager.StopAmbiance1AS();
         uIManager.ShowWinUI();
+        cameraHolder.ZoomCamera();
     }
 
     public void LevelFailed()
