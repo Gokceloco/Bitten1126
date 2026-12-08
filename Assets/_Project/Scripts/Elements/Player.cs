@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
 
     public Rigidbody rb;
     public float speed;
+    public float runSpeed;
     public float jumpForce;
     public float jumpGravityMultiplier;
     public int jumpCount;
@@ -154,7 +155,14 @@ public class Player : MonoBehaviour
         yVelocity.x = 0;
         yVelocity.z = 0;
 
-        rb.linearVelocity = _direction.normalized * speed + yVelocity;
+        var currentSpeed = speed;
+
+        if (Keyboard.current.leftShiftKey.isPressed)
+        {
+            currentSpeed = runSpeed;
+        }
+
+        rb.linearVelocity = _direction.normalized * currentSpeed + yVelocity;
 
         var vel = rb.linearVelocity;
         vel.y = 0;

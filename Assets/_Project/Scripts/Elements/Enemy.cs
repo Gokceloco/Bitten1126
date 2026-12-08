@@ -34,7 +34,7 @@ public class Enemy : MonoBehaviour
             ChangeAnimationState(AnimationState.Idle);
             return;
         }
-        if (actionState == ActionState.Die)
+        if (actionState == ActionState.Dead)
         {
             return;
         }
@@ -115,7 +115,7 @@ public class Enemy : MonoBehaviour
 
     public void GetHit(int damage)
     {
-        if (actionState == ActionState.Die)
+        if (actionState == ActionState.Dead)
         {
             return;
         }
@@ -140,7 +140,7 @@ public class Enemy : MonoBehaviour
     {
         GameDirector.instance.audioManager.PlayEnemyDieAS();
         ChangeAnimationState(AnimationState.Die);
-        actionState = ActionState.Die;
+        actionState = ActionState.Dead;
         aliveCollider.enabled = false;
         deadCollider.enabled = true;
         var rb = gameObject.AddComponent<Rigidbody>();
@@ -156,7 +156,7 @@ public enum ActionState
     Idle,
     Walk,
     Attack,
-    Die,
+    Dead,
 }
 
 public enum AnimationState

@@ -6,6 +6,7 @@ public class UIManager : MonoBehaviour
     private MainMenu _mainMenu;
     public WinUI winUI;
     public LoseUI loseUI;
+    public MessageUI messageUI;
 
     private void Start()
     {

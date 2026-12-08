@@ -40,14 +40,14 @@ public class GameDirector : MonoBehaviour
         {
             RestartLevel();
         }
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        /*if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             LoadNextLevel();
         }
         if (Keyboard.current.qKey.wasPressedThisFrame)
         {
             LoadPreviousLevel();
-        }
+        }*/
     }
     public void RestartLevel()
     {
